@@ -1,7 +1,7 @@
 Daytona is an experimental Actor Model Framework written in C# and using ZeroMQ as the messaging library to support messaging between Actors. It is capable of the following requirements in support of the actor model
 1. Single threaded within the actor.
-1. Only communicates with other actors via messaging
-1. Actors can create other actors
+2. Only communicates with other actors via messaging
+3. Actors can create other actors
 
 This is version 2 of this framework. It is built on version 1 but this version has been a little more influenced by Orleans than the first version was. The original version allowed you to create Actors, which were intentionalyy created and started, stoped and disposed of. In this version you can create virtual actors as well. Just create a silo (name also borrowed from Orleans), register some entities (yes I am tempted to call them grains) in the silo, then use the Silo.ActorFactory to create your entity. Instead of creating an entity it uses NProxy to generate a dynamic proxy. This proxy intercepts the call to a method and instead sends a message to the object. The silo has been configured with a listener that will instantiate an actor of the type of your entity and start it with the data from the message. All subsequent calls to that address will go to this object.
 Another major change is the update to the NetMq library, this library had not started when this project was started but it appears to be the only way forward for a .Net Implmentation of ZeroMQ.
